@@ -1,0 +1,15 @@
+com\haijin\graphics\graphicsapiserver\interceptor\LoginInterceptor.class
+com\haijin\graphics\graphicsapiserver\controller\HelpVideoController.class
+com\haijin\graphics\graphicsapiserver\service\CoordinateExtractionService.class
+com\haijin\graphics\graphicsapiserver\dto\ExtractionResult.class
+com\haijin\graphics\graphicsapiserver\controller\AuthController.class
+com\haijin\graphics\graphicsapiserver\mapper\UserMapper.class
+com\haijin\graphics\graphicsapiserver\dto\PointGroup.class
+com\haijin\graphics\graphicsapiserver\mapper\HelpVideoMapper.class
+com\haijin\graphics\graphicsapiserver\dto\Point2D.class
+com\haijin\graphics\graphicsapiserver\service\HelpVideoService.class
+com\haijin\graphics\graphicsapiserver\entity\HelpVideo.class
+com\haijin\graphics\graphicsapiserver\service\ProjectService.class
+com\haijin\graphics\graphicsapiserver\service\UserService.class
+com\haijin\graphics\graphicsapiserver\controller\UserController.class
+com\haijin\graphics\graphicsapiserver\controller\ProjectController.class

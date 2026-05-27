@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.haijin.graphics.graphicsapiserver.mapper.HelpVideoMapper">
+
+    <resultMap id="HelpVideoResultMap" type="com.haijin.graphics.graphicsapiserver.entity.HelpVideo">
+        <id property="id" column="id" />
+        <result property="title" column="title" />
+        <result property="description" column="description" />
+        <result property="storedName" column="stored_name" />
+        <result property="originalName" column="original_name" />
+        <result property="filePath" column="file_path" />
+        <result property="fileSize" column="file_size" />
+        <result property="uploaderId" column="uploader_id" />
+        <result property="createTime" column="create_time" />
+    </resultMap>
+
+    <insert id="insertVideo" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO help_video (title, description, stored_name, original_name, file_path, file_size, uploader_id)
+        VALUES (#{title}, #{description}, #{storedName}, #{originalName}, #{filePath}, #{fileSize}, #{uploaderId})
+    </insert>
+
+    <select id="selectAll" resultMap="HelpVideoResultMap">
+        SELECT * FROM help_video ORDER BY create_time DESC
+    </select>
+
+    <select id="selectById" resultMap="HelpVideoResultMap">
+        SELECT * FROM help_video WHERE id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        DELETE FROM help_video WHERE id = #{id}
+    </delete>
+
+</mapper>

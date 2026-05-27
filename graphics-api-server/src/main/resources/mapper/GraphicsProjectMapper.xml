@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.haijin.graphics.graphicsapiserver.mapper.GraphicsProjectMapper">
+
+    <resultMap id="ProjectResultMap" type="com.haijin.graphics.graphicsapiserver.entity.GraphicsProject">
+        <id property="id" column="id" />
+        <result property="userId" column="user_id" />
+        <result property="projectName" column="project_name" />
+        <result property="projectType" column="project_type" />
+        <result property="sourceFileUrl" column="source_file_url" />
+        <result property="canvasState" column="canvas_state" typeHandler="com.haijin.graphics.graphicsapiserver.handler.JsonTypeHandler" />
+        <result property="createTime" column="create_time" />
+        <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <insert id="insertProject" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO graphics_project (user_id, project_name, project_type, source_file_url, canvas_state)
+        VALUES (#{userId}, #{projectName}, #{projectType}, #{sourceFileUrl},
+                #{canvasState, typeHandler=com.haijin.graphics.graphicsapiserver.handler.JsonTypeHandler})
+    </insert>
+
+    <update id="updateCanvasState">
+        UPDATE graphics_project
+        SET canvas_state = #{canvasState, typeHandler=com.haijin.graphics.graphicsapiserver.handler.JsonTypeHandler},
+            source_file_url = #{sourceFileUrl},
+            update_time = NOW()
+        WHERE id = #{id} AND user_id = #{userId}
+    </update>
+
+    <select id="selectProjectsByUserId" resultMap="ProjectResultMap">
+        SELECT * FROM graphics_project WHERE user_id = #{userId} ORDER BY update_time DESC
+    </select>
+
+    <select id="selectProjectById" resultMap="ProjectResultMap">
+        SELECT * FROM graphics_project WHERE id = #{id}
+    </select>
+
+    <delete id="deleteProjectById">
+        DELETE FROM graphics_project WHERE id = #{id}
+    </delete>
+
+    <select id="countByUserIdAndTypeAndName" resultType="int">
+        SELECT COUNT(*) FROM graphics_project
+        WHERE user_id = #{userId}
+          AND project_type = #{projectType}
+          AND project_name = #{projectName}
+          <if test="excludeId != null">
+              AND id != #{excludeId}
+          </if>
+    </select>
+
+</mapper>

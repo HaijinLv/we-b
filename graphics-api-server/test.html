@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>文件上传极简测试</title>
+    <style>
+        body { font-family: sans-serif; padding: 50px; }
+        .box { border: 2px dashed #ccc; padding: 20px; width: 400px; }
+        #result { margin-top: 20px; color: green; font-weight: bold; word-break: break-all; }
+        img { max-width: 100%; margin-top: 15px; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h3>测试上传接口</h3>
+    <input type="file" id="fileInput" />
+    <br><br>
+    <button onclick="uploadFile()">点击上传到服务器</button>
+
+    <div id="result"></div>
+    <img id="preview" src="" alt="预览图">
+</div>
+
+<script>
+    function uploadFile() {
+        const fileInput = document.getElementById('fileInput');
+        const resultDiv = document.getElementById('result');
+        const previewImg = document.getElementById('preview');
+
+        // 1. 检查有没有选文件
+        if (fileInput.files.length === 0) {
+            alert("请先选择一个文件！");
+            return;
+        }
+
+        const file = fileInput.files[0];
+
+        // 2. 组装 FormData (这就是 multipart/form-data 的底层真面目)
+        const formData = new FormData();
+        formData.append("file", file);
+
+        resultDiv.innerText = "上传中，请稍候...";
+
+        // 3. 发送跨域 POST 请求到你的 Spring Boot
+        fetch("http://localhost:8080/api/file/upload", {
+            method: "POST",
+            body: formData
+        })
+            .then(response => response.json())
+            .then(res => {
+                if(res.code === 200) {
+                    resultDiv.innerText = "上传成功！文件的网络地址是：\n" + res.data;
+                    // 如果传的是图片，我们直接把它显示出来！
+                    if(file.name.match(/\.(jpg|jpeg|png|gif)$/i)) {
+                        previewImg.src = res.data;
+                        previewImg.style.display = "block";
+                    } else {
+                        previewImg.style.display = "none";
+                    }
+                } else {
+                    resultDiv.innerText = "报错了：" + res.msg;
+                    resultDiv.style.color = "red";
+                }
+            })
+            .catch(error => {
+                resultDiv.innerText = "网络请求失败，请检查后端是否启动。";
+                resultDiv.style.color = "red";
+                console.error(error);
+            });
+    }
+</script>
+</body>
+</html>
